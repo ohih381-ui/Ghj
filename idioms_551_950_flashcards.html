@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Idioms 551–950 (ชุดที่ 13–14, 16–20) - Flashcards</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 28px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    select {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      font-weight: 500;
+    }
+
+    .btn-shuffle {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn-shuffle:active { transform: scale(0.96); }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .badge-review {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Swipe & 3D Flip Scene */
+    .scene {
+      width: 100%;
+      height: 315px;
+      perspective: 1100px;
+      margin-bottom: 16px;
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .swipe-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      will-change: transform;
+    }
+
+    .swipe-wrapper.dragging {
+      transition: none;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.52s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 46px 24px 38px;
+      text-align: center;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #f8fafc;
+      border: 2px solid #c7d2fe;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+      max-width: 72%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-num {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .pos-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #6366f1;
+      background: #eef2ff;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .idiom-text {
+      font-size: 1.44rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .meaning-box {
+      width: 100%;
+      background: #eef2ff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1px solid #e0e7ff;
+    }
+
+    .meaning-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #6366f1;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .meaning-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.48;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 13px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* Swipe Stamps (รู้ / ทวนทีหลัง) */
+    .swipe-stamp {
+      position: absolute;
+      top: 52px;
+      padding: 6px 16px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      border: 3px solid;
+      transition: opacity 0.08s linear;
+    }
+
+    .stamp-known {
+      left: 20px;
+      color: var(--success);
+      border-color: var(--success);
+      background: rgba(255, 255, 255, 0.92);
+      transform: rotate(-12deg);
+    }
+
+    .stamp-unknown {
+      right: 20px;
+      color: var(--danger);
+      border-color: var(--danger);
+      background: rgba(255, 255, 255, 0.92);
+      transform: rotate(12deg);
+    }
+
+    .swipe-guide {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 0 6px;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-unknown { background: var(--danger); }
+    .btn-unknown:hover { background: var(--danger-hover); }
+    .btn-known { background: var(--success); }
+    .btn-known:hover { background: var(--success-hover); }
+
+    /* Summary Screen */
+    .summary {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary h2 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .score-box {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .score-item {
+      flex: 1;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .score-num {
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    .summary-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      width: 100%;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Idioms & Proverbs Flashcards</h1>
+    <p id="totalSubtitle">รวมทั้งหมด 350 คำ (ปัดขวา = รู้ / ปัดซ้าย = ทวน)</p>
+  </header>
+
+  <div class="controls">
+    <select id="categorySelect" onchange="changeCategory()">
+      <option value="all">ทั้งหมดทุกชุด (350 คำ: ชุดที่ 13–14, 16–20)</option>
+      <option value="551">ชุดที่ 13/30: ลำดับ 551–600</option>
+      <option value="601">ชุดที่ 14/30: ลำดับ 601–650</option>
+      <option value="701">ชุดที่ 16/30: ลำดับ 701–750</option>
+      <option value="751">ชุดที่ 17/30: ลำดับ 751–800</option>
+      <option value="801">ชุดที่ 18/30: ลำดับ 801–850</option>
+      <option value="851">ชุดที่ 19/30: ลำดับ 851–900</option>
+      <option value="901">ชุดที่ 20/30: ลำดับ 901–950</option>
+    </select>
+    <button class="btn-shuffle" onclick="shuffleDeck()">🔀 สลับการ์ด</button>
+  </div>
+
+  <div id="studyArea">
+    <div class="status-bar">
+      <span id="counterText">การ์ดที่ 1 / 1</span>
+      <span id="modeBadge"></span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="scene" id="cardScene">
+      <div class="swipe-wrapper" id="swipeWrapper">
+        <div class="swipe-stamp stamp-known" id="stampKnown">✅ รู้แล้ว</div>
+        <div class="swipe-stamp stamp-unknown" id="stampUnknown">🔁 ทวนทีหลัง</div>
+
+        <div class="card" id="flashcard">
+          <div class="card-face card-front">
+            <span class="card-tag" id="cardCatFront">ชุดที่ 13</span>
+            <span class="card-num" id="cardNumFront">#551</span>
+            <span class="pos-pill" id="posPill">idiom</span>
+            <div class="idiom-text" id="idiomText">Loading...</div>
+            <div class="hint">👆 แตะเพื่อพลิกดูความหมาย</div>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-tag" id="cardCatBack">ความหมายภาษาไทย</span>
+            <span class="card-num" id="cardNumBack">#551</span>
+            <div class="meaning-box">
+              <div class="meaning-label" id="meaningLabel">ความหมาย (idiom)</div>
+              <div class="meaning-text" id="meaningText">...</div>
+            </div>
+            <div class="hint">👈 ปัดซ้าย: เก็บไว้ทวน | ปัดขวา: รู้ 👉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="swipe-guide">
+      <span>⬅️ ปัดซ้าย (เก็บไว้ทวน)</span>
+      <span>ปัดขวา (รู้แล้ว) ➡️</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-unknown" onclick="triggerSwipe('left')">❌ เก็บไว้ทวน</button>
+      <button class="btn btn-known" onclick="triggerSwipe('right')">✅ รู้แล้ว</button>
+    </div>
+  </div>
+
+  <div class="summary" id="summaryArea">
+    <h2 id="summaryTitle">จบรอบนี้แล้ว! 🎉</h2>
+    <p id="summaryDesc" style="color: var(--muted);">สรุปผลการท่องจำของคุณ</p>
+    <div class="score-box">
+      <div class="score-item">
+        <div class="score-num" style="color: var(--success);" id="knownCount">0</div>
+        <div style="font-size: 0.88rem; color: var(--muted);">จำได้ (ปัดขวา)</div>
+      </div>
+      <div class="score-item">
+        <div class="score-num" style="color: var(--danger);" id="unknownCount">0</div>
+        <div style="font-size: 0.88rem; color: var(--muted);">เก็บไว้ทวน (ปัดซ้าย)</div>
+      </div>
+    </div>
+    <div class="summary-btns">
+      <button class="btn btn-primary" id="reviewBtn" onclick="startReview()">🔁 ทวนเฉพาะคำที่ปัดซ้าย</button>
+      <button class="btn btn-outline" onclick="changeCategory()">🔄 เริ่มใหม่ทั้งหมด</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const allCards = [
+    { id: 551, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "At the Coalface", pos: "idiom", th: "อยู่ในแนวหน้าของการทำงาน / ลงมือทำงานจริง" },
+    { id: 552, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Back to Basics", pos: "phrase", th: "กลับไปสู่พื้นฐาน" },
+    { id: 553, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Bad Egg", pos: "noun", th: "คนไม่น่าไว้วางใจ / คนไม่ดี" },
+    { id: 554, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Barking Mad", pos: "idiom", th: "บ้ามาก / เพี้ยนอย่างไม่น่าเชื่อ" },
+    { id: 555, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be All and End All", pos: "idiom", th: "สิ่งที่สำคัญที่สุด / จุดหมายสูงสุด" },
+    { id: 556, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be Beside Yourself", pos: "idiom", th: "มีอารมณ์รุนแรงจนควบคุมตัวเองแทบไม่ได้" },
+    { id: 557, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be in Someone's Good Books", pos: "idiom", th: "เป็นที่ชื่นชอบหรือได้รับความพึงพอใจจากใครบางคน" },
+    { id: 558, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be in the Red", pos: "idiom", th: "ขาดทุน / มีหนี้สิน" },
+    { id: 559, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be on Cloud Nine", pos: "idiom", th: "มีความสุขอย่างล้นเหลือ" },
+    { id: 560, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be on Thin Ice", pos: "idiom", th: "อยู่ในสถานการณ์ที่เสี่ยงต่อปัญหา" },
+    { id: 561, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be Out of Your Depth", pos: "idiom", th: "อยู่ในสถานการณ์ที่เกินความสามารถของตน" },
+    { id: 562, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Be the Last Straw", pos: "idiom", th: "เป็นเหตุการณ์สุดท้ายที่ทำให้หมดความอดทน" },
+    { id: 563, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Bear in Mind", pos: "idiom", th: "จดจำไว้ / คำนึงถึง" },
+    { id: 564, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Beat a Hasty Retreat", pos: "idiom", th: "รีบถอยหนีอย่างรวดเร็ว" },
+    { id: 565, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Beat the Clock", pos: "idiom", th: "ทำบางสิ่งให้สำเร็จก่อนหมดเวลา" },
+    { id: 566, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Behind Bars", pos: "idiom", th: "อยู่ในเรือนจำ" },
+    { id: 567, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Below the Belt", pos: "idiom", th: "ไม่ยุติธรรม / เล่นงานจุดอ่อนของผู้อื่น" },
+    { id: 568, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Bend the Rules", pos: "idiom", th: "ผ่อนปรนหรือดัดแปลงกฎเกณฑ์" },
+    { id: 569, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Between You and Me", pos: "phrase", th: "ระหว่างเราสองคน / เป็นความลับนะ" },
+    { id: 570, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Beyond One's Means", pos: "idiom", th: "เกินกำลังทางการเงิน" },
+    { id: 571, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Big Shot", pos: "noun", th: "บุคคลสำคัญ / ผู้มีอิทธิพล" },
+    { id: 572, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Bird's-Eye View", pos: "idiom", th: "ภาพรวมจากมุมสูง / มุมมองโดยรวม" },
+    { id: 573, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Bite Your Lip", pos: "idiom", th: "อดกลั้นไม่พูดหรือไม่แสดงความรู้สึก" },
+    { id: 574, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Black Sheep of the Family", pos: "idiom", th: "สมาชิกครอบครัวที่แตกต่างหรือถูกมองว่าเป็นแกะดำ" },
+    { id: 575, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Blow Your Own Trumpet", pos: "idiom", th: "โอ้อวดความสามารถของตนเอง" },
+    { id: 576, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Born Yesterday", pos: "phrase", th: "ไร้เดียงสา / ไม่มีประสบการณ์จนถูกหลอกง่าย" },
+    { id: 577, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Bottoms Up", pos: "phrase", th: "ดื่มให้หมดแก้ว" },
+    { id: 578, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Break New Ground", pos: "idiom", th: "บุกเบิกสิ่งใหม่ / สร้างความก้าวหน้า" },
+    { id: 579, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Bring Someone to Their Knees", pos: "idiom", th: "ทำให้ใครบางคนพ่ายแพ้หรืออ่อนแอลงอย่างมาก" },
+    { id: 580, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Brush Something Under the Carpet", pos: "idiom", th: "ปกปิดปัญหาแทนที่จะจัดการอย่างตรงไปตรงมา" },
+    { id: 581, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Buckle Down", pos: "phrasal verb", th: "ตั้งใจทำงานหรือศึกษาอย่างจริงจัง" },
+    { id: 582, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Burn the Candle at Both Ends", pos: "idiom", th: "ใช้ชีวิตหักโหม พักผ่อนไม่เพียงพอ" },
+    { id: 583, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Burst Someone's Bubble", pos: "idiom", th: "ทำลายความหวังหรือความฝันของใครบางคน" },
+    { id: 584, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Butter Wouldn't Melt in Someone's Mouth", pos: "idiom", th: "ดูไร้เดียงสาหรือเรียบร้อยมาก ทั้งที่อาจไม่ได้เป็นเช่นนั้นจริง" },
+    { id: 585, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "By a Hair's Breadth", pos: "idiom", th: "อย่างเฉียดฉิวมาก" },
+    { id: 586, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "By Hook or by Crook", pos: "idiom", th: "ไม่ว่าจะใช้วิธีใดก็ตาม" },
+    { id: 587, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "By the Skin of One's Teeth", pos: "idiom", th: "อย่างหวุดหวิด" },
+    { id: 588, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Call It Quits", pos: "idiom", th: "ยุติหรือเลิกทำบางสิ่ง" },
+    { id: 589, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Carry the Day", pos: "idiom", th: "เป็นฝ่ายชนะ / ประสบความสำเร็จ" },
+    { id: 590, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Cast a Long Shadow", pos: "idiom", th: "ส่งผลกระทบต่อเนื่องเป็นเวลานาน" },
+    { id: 591, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Change of Heart", pos: "noun", th: "การเปลี่ยนใจ" },
+    { id: 592, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Chase Rainbows", pos: "idiom", th: "ไล่ตามความฝันที่แทบเป็นไปไม่ได้" },
+    { id: 593, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Come to Terms With", pos: "idiom", th: "ยอมรับความจริงหรือสถานการณ์ที่ไม่พึงประสงค์" },
+    { id: 594, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Cost a Pretty Penny", pos: "idiom", th: "มีราคาแพงมาก" },
+    { id: 595, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Crack the Whip", pos: "idiom", th: "เข้มงวดและเร่งรัดให้ผู้อื่นทำงาน" },
+    { id: 596, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Cream of the Crop", pos: "idiom", th: "สิ่งที่ดีที่สุด / คนที่เก่งที่สุดในกลุ่ม" },
+    { id: 597, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Cross One's Fingers", pos: "idiom", th: "หวังว่าจะโชคดี / ขอให้เกิดผลดี" },
+    { id: 598, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Cry Your Eyes Out", pos: "idiom", th: "ร้องไห้อย่างหนัก" },
+    { id: 599, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Cut from the Same Cloth", pos: "idiom", th: "มีลักษณะนิสัยหรือคุณสมบัติเหมือนกัน" },
+    { id: 600, cat: "551", catName: "ชุดที่ 13/30 (551–600)", en: "Cut to the Bone", pos: "idiom", th: "ลดลงอย่างมาก / ลดจนเหลือเพียงส่วนจำเป็น" },
+    { id: 601, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Bitter Pill to Swallow", pos: "idiom", th: "ความจริงที่ยอมรับได้ยาก" },
+    { id: 602, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Chip Off the Old Block", pos: "idiom", th: "ลูกไม้หล่นไม่ไกลต้น" },
+    { id: 603, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Day in the Sun", pos: "idiom", th: "ช่วงเวลาที่ได้รับความสำเร็จหรือความสนใจ" },
+    { id: 604, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Drop in the Bucket", pos: "idiom", th: "สิ่งเล็กน้อยเมื่อเทียบกับปัญหาทั้งหมด" },
+    { id: 605, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Golden Handshake", pos: "noun", th: "เงินก้อนใหญ่ที่มอบให้เมื่อออกจากตำแหน่ง" },
+    { id: 606, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Leopard Can't Change Its Spots", pos: "proverb", th: "คนเราเปลี่ยนนิสัยโดยสันดานได้ยาก" },
+    { id: 607, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Long Shot", pos: "noun", th: "สิ่งที่มีโอกาสสำเร็จน้อย" },
+    { id: 608, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Matter of Time", pos: "phrase", th: "เรื่องที่ขึ้นอยู่กับเวลา / สิ่งที่จะเกิดขึ้นในที่สุด" },
+    { id: 609, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A New Lease of Life", pos: "idiom", th: "การเริ่มต้นใหม่พร้อมพลังชีวิต" },
+    { id: 610, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Nine-Day Wonder", pos: "idiom", th: "เรื่องที่ได้รับความสนใจเพียงชั่วครู่" },
+    { id: 611, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Storm in a Teacup", pos: "idiom", th: "เรื่องเล็กที่ถูกทำให้เป็นเรื่องใหญ่" },
+    { id: 612, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Tooth and Nail", pos: "phrase", th: "อย่างสุดกำลังและไม่ยอมแพ้" },
+    { id: 613, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "A Voice in the Wilderness", pos: "idiom", th: "คนที่แสดงความคิดเห็นแต่ไม่มีใครรับฟัง" },
+    { id: 614, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "All in the Mind", pos: "phrase", th: "เป็นเพียงสิ่งที่เกิดขึ้นในความคิด" },
+    { id: 615, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "All Over the Place", pos: "idiom", th: "กระจัดกระจาย / สับสนไม่เป็นระเบียบ" },
+    { id: 616, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "An Old Hand", pos: "noun", th: "ผู้มีประสบการณ์สูง" },
+    { id: 617, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Any Port in a Storm", pos: "proverb", th: "ยามคับขัน อะไรก็ยอมรับได้" },
+    { id: 618, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "As a Last Resort", pos: "phrase", th: "เป็นทางเลือกสุดท้าย" },
+    { id: 619, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "As the Crow Flies", pos: "idiom", th: "วัดระยะทางเป็นเส้นตรง" },
+    { id: 620, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "At Cross Purposes", pos: "idiom", th: "เข้าใจผิดหรือมีเป้าหมายไม่ตรงกัน" },
+    { id: 621, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "At the Helm", pos: "idiom", th: "อยู่ในตำแหน่งผู้นำหรือผู้ควบคุม" },
+    { id: 622, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Back of One's Mind", pos: "phrase", th: "สิ่งที่ยังค้างอยู่ในความคิด" },
+    { id: 623, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Bad Hair Day", pos: "idiom", th: "วันที่ทุกอย่างดูไม่เป็นใจ" },
+    { id: 624, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Be on the Same Wavelength", pos: "idiom", th: "เข้าใจกันและมีความคิดตรงกัน" },
+    { id: 625, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Be Second to None", pos: "idiom", th: "ดีเยี่ยมไม่เป็นรองใคร" },
+    { id: 626, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Beat a Path to Someone's Door", pos: "idiom", th: "แห่กันไปหาใครบางคนเพราะต้องการสิ่งที่เขามี" },
+    { id: 627, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Beggars Belief", pos: "idiom", th: "เหลือเชื่อจนยากจะยอมรับ" },
+    { id: 628, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Bells and Whistles", pos: "noun", th: "ลูกเล่นหรือคุณสมบัติเสริมที่ดูหรูหรา" },
+    { id: 629, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Bite the Hand That Feeds You", pos: "idiom", th: "ทำร้ายหรือทรยศผู้ที่คอยช่วยเหลือตน" },
+    { id: 630, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Blow Your Top", pos: "idiom", th: "โกรธจัด / ระเบิดอารมณ์" },
+    { id: 631, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Break the Mould", pos: "idiom", th: "ฉีกกรอบเดิม ๆ / สร้างสิ่งที่แตกต่าง" },
+    { id: 632, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Bring the House Down", pos: "idiom", th: "ได้รับเสียงปรบมือหรือเสียงหัวเราะอย่างล้นหลาม" },
+    { id: 633, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Burn Your Boats", pos: "idiom", th: "ตัดทางถอยและมุ่งมั่นเดินหน้าต่อ" },
+    { id: 634, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Call the Tune", pos: "idiom", th: "เป็นผู้ตัดสินใจหรือควบคุมสถานการณ์" },
+    { id: 635, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Carry the Torch", pos: "idiom", th: "สืบสานอุดมการณ์หรือความทรงจำของใครบางคน" },
+    { id: 636, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Come Up Trumps", pos: "idiom", th: "ประสบความสำเร็จอย่างเหนือความคาดหมาย" },
+    { id: 637, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Cook Someone's Goose", pos: "idiom", th: "ทำลายโอกาสหรือแผนการของใครบางคน" },
+    { id: 638, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Cut a Dash", pos: "idiom", th: "แต่งตัวหรือปรากฏตัวอย่างโดดเด่น" },
+    { id: 639, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Cut a Long Story Short", pos: "idiom", th: "สรุปเรื่องยาวให้สั้นลง" },
+    { id: 640, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Dance on Air", pos: "idiom", th: "มีความสุขอย่างล้นเหลือ" },
+    { id: 641, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Dead in the Water", pos: "idiom", th: "หยุดชะงักและไม่มีแนวโน้มจะสำเร็จ" },
+    { id: 642, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Devil's Own Luck", pos: "idiom", th: "โชคดีอย่างเหลือเชื่อ" },
+    { id: 643, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Do Someone a World of Good", pos: "idiom", th: "ส่งผลดีต่อใครบางคนอย่างมาก" },
+    { id: 644, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Draw a Line in the Sand", pos: "idiom", th: "กำหนดขอบเขตที่ชัดเจนและไม่ยอมประนีประนอม" },
+    { id: 645, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Drop Like a Hot Potato", pos: "idiom", th: "รีบปฏิเสธหรือทอดทิ้งบางสิ่ง" },
+    { id: 646, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Easy Come, Easy Go", pos: "proverb", th: "ได้มาง่ายก็เสียไปง่าย" },
+    { id: 647, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Eat Your Words", pos: "idiom", th: "ต้องยอมรับว่าคำพูดหรือคำทำนายของตนผิด" },
+    { id: 648, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Every Which Way", pos: "idiom", th: "ทุกทิศทุกทาง / อย่างไร้ระเบียบ" },
+    { id: 649, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Fall into Place", pos: "idiom", th: "ทุกอย่างเริ่มลงตัวหรือเป็นไปตามแผน" },
+    { id: 650, cat: "601", catName: "ชุดที่ 14/30 (601–650)", en: "Flesh and Blood", pos: "idiom", th: "มนุษย์ที่มีความรู้สึก หรือสายเลือดเดียวกัน" },
+    { id: 701, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "A Bird's-Eye View", pos: "noun phrase", th: "ภาพรวม / มุมมองจากมุมสูง" },
+    { id: 702, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "A Fool's Paradise", pos: "idiom", th: "ความสุขบนพื้นฐานของความเข้าใจผิด" },
+    { id: 703, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "A Friend in Need Is a Friend Indeed", pos: "proverb", th: "เพื่อนแท้คือคนที่อยู่เคียงข้างในยามลำบาก" },
+    { id: 704, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "A Leopard Can't Change Its Spots", pos: "proverb", th: "คนเราเปลี่ยนนิสัยเดิมได้ยาก" },
+    { id: 705, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "A Little Knowledge Is a Dangerous Thing", pos: "proverb", th: "รู้น้อยแต่อวดรู้หรือมั่นใจเกินไปอาจก่อให้เกิดอันตราย" },
+    { id: 706, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "A Sight for Sore Eyes", pos: "idiom", th: "คนหรือสิ่งที่เห็นแล้วทำให้รู้สึกดีใจ" },
+    { id: 707, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "A Wolf in Sheep's Clothing", pos: "idiom", th: "คนไม่ดีที่แสร้งทำตัวเป็นคนดี" },
+    { id: 708, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Actions Speak Louder Than Words", pos: "proverb", th: "การกระทำสำคัญกว่าคำพูด" },
+    { id: 709, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Add Fuel to the Fire", pos: "idiom", th: "ทำให้สถานการณ์เลวร้ายลง" },
+    { id: 710, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Against All Odds", pos: "idiom", th: "แม้จะมีอุปสรรคมากมาย" },
+    { id: 711, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "All That Glitters Is Not Gold", pos: "proverb", th: "สิ่งที่ดูดีภายนอกอาจไม่ได้ดีจริง" },
+    { id: 712, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "An Eye for an Eye", pos: "proverb", th: "ตาต่อตา ฟันต่อฟัน" },
+    { id: 713, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Blind as a Bat", pos: "simile", th: "สายตาแย่มาก / มองไม่เห็นชัด" },
+    { id: 714, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Busy as a Bee", pos: "simile", th: "ยุ่งมาก" },
+    { id: 715, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Cool as a Cucumber", pos: "simile", th: "ใจเย็นแม้อยู่ในสถานการณ์กดดัน" },
+    { id: 716, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Different as Chalk and Cheese", pos: "simile", th: "แตกต่างกันอย่างสิ้นเชิง" },
+    { id: 717, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Easy as ABC", pos: "simile", th: "ง่ายมาก" },
+    { id: 718, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Fit as a Fiddle", pos: "simile", th: "สุขภาพแข็งแรงมาก" },
+    { id: 719, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Mad as a Hatter", pos: "simile", th: "เพี้ยนหรือบ้าคลั่งมาก" },
+    { id: 720, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Old as the Hills", pos: "simile", th: "เก่าแก่มาก" },
+    { id: 721, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Poor as a Church Mouse", pos: "simile", th: "ยากจนมาก" },
+    { id: 722, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Right as Rain", pos: "simile", th: "เป็นปกติดี / ไม่มีอะไรผิดปกติ" },
+    { id: 723, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Strong as an Ox", pos: "simile", th: "แข็งแรงมาก" },
+    { id: 724, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As White as a Sheet", pos: "simile", th: "ซีดเผือดด้วยความตกใจหรือความกลัว" },
+    { id: 725, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "As Wise as an Owl", pos: "simile", th: "ฉลาดและรอบรู้มาก" },
+    { id: 726, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "At the End of Your Tether", pos: "idiom", th: "ถึงขีดจำกัดของความอดทน" },
+    { id: 727, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Back to Square One", pos: "idiom", th: "กลับไปเริ่มต้นใหม่ตั้งแต่แรก" },
+    { id: 728, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Bad Blood", pos: "noun phrase", th: "ความบาดหมางหรือความเป็นศัตรูกัน" },
+    { id: 729, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Beating Around the Bush", pos: "idiom", th: "พูดอ้อมค้อมไม่เข้าประเด็น" },
+    { id: 730, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Better Safe Than Sorry", pos: "proverb", th: "ป้องกันไว้ดีกว่ามาเสียใจภายหลัง" },
+    { id: 731, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Between the Devil and the Deep Blue Sea", pos: "idiom", th: "ตกอยู่ระหว่างสองทางเลือกที่ล้วนลำบาก" },
+    { id: 732, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Bite the Bullet", pos: "idiom", th: "อดทนเผชิญหน้ากับสิ่งที่ยากลำบาก" },
+    { id: 733, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Break the Ice", pos: "idiom", th: "เริ่มต้นบทสนทนาเพื่อลดความอึดอัด" },
+    { id: 734, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Burn the Midnight Oil", pos: "idiom", th: "ทำงานหรืออ่านหนังสือจนดึก" },
+    { id: 735, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Call a Spade a Spade", pos: "idiom", th: "พูดตรง ๆ ตามความเป็นจริง" },
+    { id: 736, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Curiosity Killed the Cat", pos: "proverb", th: "ความอยากรู้อยากเห็นมากเกินไปอาจนำปัญหามาให้" },
+    { id: 737, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Don't Bite the Hand That Feeds You", pos: "proverb", th: "อย่าทำร้ายหรือเนรคุณผู้ที่ช่วยเหลือเรา" },
+    { id: 738, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Don't Cry over Spilt Milk", pos: "proverb", th: "อย่าเสียใจกับสิ่งที่ผ่านไปแล้วและแก้ไขไม่ได้" },
+    { id: 739, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Don't Put All Your Eggs in One Basket", pos: "proverb", th: "อย่าทุ่มความหวังหรือทรัพยากรทั้งหมดไว้กับสิ่งเดียว" },
+    { id: 740, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Every Cloud Has a Silver Lining", pos: "proverb", th: "ทุกปัญหาย่อมมีด้านดีซ่อนอยู่" },
+    { id: 741, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Fortune Favors the Bold", pos: "proverb", th: "โชคเข้าข้างคนกล้า" },
+    { id: 742, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Get Your Ducks in a Row", pos: "idiom", th: "จัดเตรียมทุกอย่างให้เป็นระเบียบ" },
+    { id: 743, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Give the Benefit of the Doubt", pos: "idiom", th: "เลือกเชื่อหรือให้โอกาสผู้อื่นแม้ยังไม่แน่ใจ" },
+    { id: 744, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Great Minds Think Alike", pos: "proverb", th: "คนฉลาดมักมีความคิดตรงกัน" },
+    { id: 745, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Half a Loaf Is Better Than None", pos: "proverb", th: "ได้มาบ้างยังดีกว่าไม่ได้อะไรเลย" },
+    { id: 746, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Honesty Is the Best Policy", pos: "proverb", th: "ความซื่อสัตย์เป็นสิ่งที่ดีที่สุด" },
+    { id: 747, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "It Never Rains but It Pours", pos: "proverb", th: "เมื่อมีเรื่องร้าย ก็มักเกิดขึ้นหลายเรื่องติด ๆ กัน" },
+    { id: 748, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Knowledge Is Power", pos: "proverb", th: "ความรู้คือพลัง" },
+    { id: 749, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Look Before You Leap", pos: "proverb", th: "คิดให้รอบคอบก่อนลงมือทำ" },
+    { id: 750, cat: "701", catName: "ชุดที่ 16/30 (701–750)", en: "Make Hay While the Sun Shines", pos: "proverb", th: "รีบฉวยโอกาสในช่วงเวลาที่เหมาะสม" },
+    { id: 751, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Many Hands Make Light Work", pos: "proverb", th: "หลายคนช่วยกัน งานหนักก็กลายเป็นงานเบา" },
+    { id: 752, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Necessity Is the Mother of Invention", pos: "proverb", th: "ความจำเป็นเป็นบ่อเกิดของการประดิษฐ์คิดค้น" },
+    { id: 753, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "No News Is Good News", pos: "proverb", th: "การไม่มีข่าวร้ายถือเป็นข่าวดี" },
+    { id: 754, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Practice Makes Perfect", pos: "proverb", th: "ฝึกฝนบ่อย ๆ ทำให้เกิดความชำนาญ" },
+    { id: 755, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Prevention Is Better Than Cure", pos: "proverb", th: "การป้องกันดีกว่าการแก้ไขภายหลัง" },
+    { id: 756, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "The Early Bird Catches the Worm", pos: "proverb", th: "คนที่เริ่มต้นก่อนย่อมมีโอกาสได้เปรียบ" },
+    { id: 757, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "The Grass Is Always Greener on the Other Side", pos: "proverb", th: "เรามักคิดว่าสิ่งที่คนอื่นมีดีกว่าสิ่งที่ตนเองมี" },
+    { id: 758, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "The Pen Is Mightier Than the Sword", pos: "proverb", th: "ปากกาหรือถ้อยคำมีพลังมากกว่าอาวุธ" },
+    { id: 759, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "The Proof of the Pudding Is in the Eating", pos: "proverb", th: "คุณค่าของสิ่งใดต้องพิสูจน์ด้วยผลลัพธ์จริง" },
+    { id: 760, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Too Many Cooks Spoil the Broth", pos: "proverb", th: "คนมากเกินไปอาจทำให้งานเสียเพราะความคิดเห็นไม่ตรงกัน" },
+    { id: 761, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Two Heads Are Better Than One", pos: "proverb", th: "สองหัวดีกว่าหัวเดียว" },
+    { id: 762, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Where There's a Will, There's a Way", pos: "proverb", th: "ความตั้งใจจริงย่อมนำไปสู่หนทาง" },
+    { id: 763, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "You Can't Make an Omelette Without Breaking Eggs", pos: "proverb", th: "การจะบรรลุเป้าหมายบางอย่างต้องยอมเสียบางสิ่ง" },
+    { id: 764, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A Chain Is Only as Strong as Its Weakest Link", pos: "proverb", th: "ความแข็งแกร่งของระบบขึ้นอยู่กับส่วนที่อ่อนแอที่สุด" },
+    { id: 765, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A Rolling Stone Gathers No Moss", pos: "proverb", th: "คนที่เปลี่ยนแปลงหรือย้ายที่อยู่บ่อย ๆ มักไม่สะสมทรัพย์สินหรือความมั่นคง" },
+    { id: 766, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Absence Makes the Heart Grow Fonder", pos: "proverb", th: "การห่างไกลทำให้คิดถึงกันมากขึ้น" },
+    { id: 767, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "All Good Things Must Come to an End", pos: "proverb", th: "ทุกสิ่งที่ดีงามย่อมมีวันสิ้นสุด" },
+    { id: 768, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "An Apple a Day Keeps the Doctor Away", pos: "proverb", th: "การดูแลสุขภาพและกินอาหารที่มีประโยชน์ช่วยให้ห่างไกลจากโรค" },
+    { id: 769, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Beggars Can't Be Choosers", pos: "proverb", th: "เมื่ออยู่ในสถานะที่ต้องพึ่งพาผู้อื่น ก็ไม่ควรเลือกมาก" },
+    { id: 770, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Don't Judge a Book by Its Cover", pos: "proverb", th: "อย่าตัดสินสิ่งใดจากรูปลักษณ์ภายนอก" },
+    { id: 771, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Familiarity Breeds Contempt", pos: "proverb", th: "ความใกล้ชิดมากเกินไปอาจทำให้เกิดความเบื่อหน่ายหรือดูหมิ่น" },
+    { id: 772, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Good Things Come to Those Who Wait", pos: "proverb", th: "สิ่งดี ๆ มักเกิดกับผู้ที่รู้จักอดทนรอ" },
+    { id: 773, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Haste Makes Waste", pos: "proverb", th: "ความรีบร้อนทำให้งานผิดพลาดและเสียเวลา" },
+    { id: 774, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "He Who Laughs Last Laughs Longest", pos: "proverb", th: "ผู้ที่ชนะในท้ายที่สุดคือผู้ที่หัวเราะได้ยาวนานที่สุด" },
+    { id: 775, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "If It Ain't Broke, Don't Fix It", pos: "proverb", th: "ถ้าสิ่งใดยังใช้ได้ดี ก็ไม่จำเป็นต้องไปแก้ไข" },
+    { id: 776, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "It's No Use Crying over Spilt Milk", pos: "proverb", th: "เสียใจไปก็ไม่มีประโยชน์กับสิ่งที่แก้ไขไม่ได้แล้ว" },
+    { id: 777, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Let Sleeping Dogs Lie", pos: "proverb", th: "อย่ารื้อฟื้นปัญหาเก่าที่สงบไปแล้ว" },
+    { id: 778, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Money Doesn't Grow on Trees", pos: "proverb", th: "เงินไม่ได้หามาได้ง่าย ๆ" },
+    { id: 779, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "One Good Turn Deserves Another", pos: "proverb", th: "เมื่อได้รับน้ำใจจากผู้อื่น ก็ควรตอบแทนน้ำใจ" },
+    { id: 780, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "People Who Live in Glass Houses Shouldn't Throw Stones", pos: "proverb", th: "คนที่มีข้อบกพร่องเองไม่ควรไปตำหนิผู้อื่น" },
+    { id: 781, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Strike While the Iron Is Hot", pos: "proverb", th: "รีบลงมือเมื่อมีโอกาสเหมาะสม" },
+    { id: 782, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "The Best Things in Life Are Free", pos: "proverb", th: "สิ่งที่มีค่าที่สุดในชีวิตมักไม่ต้องใช้เงินซื้อ" },
+    { id: 783, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "There's No Smoke Without Fire", pos: "proverb", th: "ข่าวลือมักมีมูลเหตุบางอย่าง" },
+    { id: 784, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Time and Tide Wait for No Man", pos: "proverb", th: "เวลาไม่เคยรอใคร" },
+    { id: 785, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "When in Rome, Do as the Romans Do", pos: "proverb", th: "เมื่ออยู่ในสถานที่ใดก็ควรปฏิบัติตามธรรมเนียมของที่นั่น" },
+    { id: 786, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "You Can't Have It Both Ways", pos: "proverb", th: "ไม่สามารถเลือกเอาข้อดีทั้งสองทางได้พร้อมกัน" },
+    { id: 787, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A Bad Workman Always Blames His Tools", pos: "proverb", th: "คนที่ทำงานไม่เก่งมักโทษอุปกรณ์แทนที่จะยอมรับข้อผิดพลาด" },
+    { id: 788, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A Friend to All Is a Friend to None", pos: "proverb", th: "คนที่พยายามเป็นมิตรกับทุกฝ่ายอาจไม่ได้เป็นเพื่อนแท้ของใครเลย" },
+    { id: 789, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A House Is Not a Home", pos: "phrase", th: "บ้านที่เป็นเพียงสิ่งปลูกสร้างยังไม่ใช่บ้านที่อบอุ่นทางใจ" },
+    { id: 790, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A Picture Is Worth a Thousand Words", pos: "proverb", th: "ภาพหนึ่งภาพสื่อความหมายได้มากกว่าคำพูดมากมาย" },
+    { id: 791, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A Soft Answer Turns Away Wrath", pos: "proverb", th: "คำตอบที่อ่อนโยนช่วยระงับความโกรธ" },
+    { id: 792, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "A Trouble Shared Is a Trouble Halved", pos: "proverb", th: "การแบ่งปันปัญหากับผู้อื่นช่วยให้ความทุกข์เบาบางลง" },
+    { id: 793, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "All Is Fair in Love and War", pos: "proverb", th: "ในความรักและสงคราม ทุกวิธีอาจถูกมองว่ายอมรับได้" },
+    { id: 794, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "An Empty Vessel Makes Much Noise", pos: "proverb", th: "คนที่รู้น้อยมักพูดเสียงดังหรือโอ้อวดมาก" },
+    { id: 795, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "As You Sow, So Shall You Reap", pos: "proverb", th: "ทำสิ่งใดไว้ย่อมได้รับผลเช่นนั้น" },
+    { id: 796, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Better Late Than Never", pos: "proverb", th: "มาช้ายังดีกว่าไม่มาเลย" },
+    { id: 797, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Blood Is Thicker Than Water", pos: "proverb", th: "ความสัมพันธ์ทางสายเลือดมักมีความผูกพันแน่นแฟ้น" },
+    { id: 798, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Charity Begins at Home", pos: "proverb", th: "ควรเริ่มช่วยเหลือคนใกล้ตัวก่อน" },
+    { id: 799, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Discretion Is the Better Part of Valour", pos: "proverb", th: "ความรอบคอบและรู้จักถอยบางครั้งเป็นความกล้าหาญที่ดีที่สุด" },
+    { id: 800, cat: "751", catName: "ชุดที่ 17/30 (751–800)", en: "Don't Cross the Bridge Until You Come to It", pos: "proverb", th: "อย่ากังวลกับปัญหาที่ยังมาไม่ถึง" },
+    { id: 801, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Bird in the Hand", pos: "idiom", th: "สิ่งที่มีอยู่แน่นอนและควรรักษาไว้" },
+    { id: 802, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Bolt from the Blue", pos: "idiom", th: "เหตุการณ์ที่เกิดขึ้นอย่างกะทันหันและไม่คาดคิด" },
+    { id: 803, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Breath of Fresh Air", pos: "idiom", th: "สิ่งใหม่ที่ทำให้รู้สึกสดชื่นหรือแตกต่าง" },
+    { id: 804, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Burning Issue", pos: "noun phrase", th: "ประเด็นเร่งด่วนที่ต้องได้รับการแก้ไข" },
+    { id: 805, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Cash Cow", pos: "noun", th: "แหล่งรายได้ที่สร้างกำไรอย่างสม่ำเสมอ" },
+    { id: 806, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Cold Shoulder", pos: "idiom", th: "การแสดงท่าทีเมินเฉยหรือไม่เป็นมิตร" },
+    { id: 807, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Dark Horse", pos: "idiom", th: "ผู้เข้าแข่งขันที่มีโอกาสชนะอย่างคาดไม่ถึง" },
+    { id: 808, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Drop in the Ocean", pos: "idiom", th: "สิ่งเล็กน้อยมากเมื่อเทียบกับปริมาณทั้งหมด" },
+    { id: 809, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Fair-Weather Friend", pos: "noun", th: "เพื่อนที่คบเฉพาะยามสุขสบาย" },
+    { id: 810, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Fish Out of Water", pos: "idiom", th: "คนที่รู้สึกไม่เข้าพวกหรือไม่คุ้นเคยกับสถานการณ์" },
+    { id: 811, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Flash in the Pan", pos: "idiom", th: "ความสำเร็จหรือความนิยมที่เกิดขึ้นเพียงชั่วคราว" },
+    { id: 812, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Foregone Conclusion", pos: "noun phrase", th: "ผลลัพธ์ที่คาดเดาได้แน่นอนอยู่แล้ว" },
+    { id: 813, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Golden Opportunity", pos: "noun phrase", th: "โอกาสทอง" },
+    { id: 814, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Grey Area", pos: "noun phrase", th: "ประเด็นที่ไม่ชัดเจนหรือไม่มีคำตอบถูกผิดแน่นอน" },
+    { id: 815, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A House of Cards", pos: "idiom", th: "สิ่งที่ดูมั่นคงแต่แท้จริงเปราะบางและพังทลายได้ง่าย" },
+    { id: 816, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Jack of All Trades", pos: "noun", th: "คนที่ทำงานได้หลายอย่าง" },
+    { id: 817, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Labour of Love", pos: "idiom", th: "งานที่ทำด้วยความรักและเต็มใจ" },
+    { id: 818, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Leopard's Spots", pos: "idiom", th: "ลักษณะนิสัยเดิมที่เปลี่ยนแปลงได้ยาก" },
+    { id: 819, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Matter of Life and Death", pos: "phrase", th: "เรื่องที่สำคัญถึงขั้นเป็นความเป็นความตาย" },
+    { id: 820, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Pain in the Neck", pos: "idiom", th: "สิ่งหรือคนที่สร้างความรำคาญ" },
+    { id: 821, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Red-Letter Day", pos: "idiom", th: "วันสำคัญหรือวันที่น่าจดจำ" },
+    { id: 822, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Second to None", pos: "phrase", th: "ไม่เป็นรองใคร / ยอดเยี่ยมที่สุด" },
+    { id: 823, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Shot in the Dark", pos: "idiom", th: "การคาดเดาหรือการลองทำโดยไม่มีข้อมูลแน่ชัด" },
+    { id: 824, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Slap on the Wrist", pos: "idiom", th: "การลงโทษเบา ๆ" },
+    { id: 825, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Storm Is Brewing", pos: "idiom", th: "กำลังจะเกิดปัญหาหรือความขัดแย้ง" },
+    { id: 826, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Tough Nut to Crack", pos: "idiom", th: "ปัญหาหรือบุคคลที่จัดการได้ยาก" },
+    { id: 827, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "A Wild Goose Chase", pos: "idiom", th: "การไล่ตามสิ่งที่ไม่มีทางได้ผลหรือเสียเวลาเปล่า" },
+    { id: 828, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Above and Beyond", pos: "phrase", th: "มากกว่าที่คาดหวังหรือหน้าที่กำหนด" },
+    { id: 829, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "All at Sea", pos: "idiom", th: "สับสนและไม่รู้ว่าควรทำอย่างไร" },
+    { id: 830, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "All Ears", pos: "idiom", th: "ตั้งใจฟังอย่างเต็มที่" },
+    { id: 831, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "All in the Same Boat", pos: "idiom", th: "อยู่ในสถานการณ์เดียวกัน" },
+    { id: 832, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "An Open Secret", pos: "idiom", th: "ความลับที่ทุกคนรู้กันอยู่แล้ว" },
+    { id: 833, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "At a Snail's Pace", pos: "idiom", th: "อย่างเชื่องช้ามาก" },
+    { id: 834, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "At Loggerheads", pos: "idiom", th: "ขัดแย้งหรือโต้เถียงกันอย่างรุนแรง" },
+    { id: 835, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "At One's Fingertips", pos: "idiom", th: "อยู่ใกล้มือ / พร้อมใช้งานหรือเรียกดูได้ทันที" },
+    { id: 836, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "At the Drop of a Hat", pos: "idiom", th: "ทันทีโดยไม่ต้องลังเล" },
+    { id: 837, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Back to the Drawing Board", pos: "idiom", th: "กลับไปเริ่มวางแผนใหม่" },
+    { id: 838, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Bad Mouth Someone", pos: "verb phrase", th: "พูดให้ร้ายหรือกล่าวถึงผู้อื่นในทางเสียหาย" },
+    { id: 839, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Be in Deep Water", pos: "idiom", th: "ตกอยู่ในสถานการณ์ที่ยากลำบาก" },
+    { id: 840, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Be on the Ball", pos: "idiom", th: "ตื่นตัวและเข้าใจสถานการณ์อย่างรวดเร็ว" },
+    { id: 841, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Be Over the Moon", pos: "idiom", th: "มีความสุขอย่างมาก" },
+    { id: 842, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Be up in Arms", pos: "idiom", th: "โกรธหรือไม่พอใจอย่างรุนแรง" },
+    { id: 843, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Bend over Backwards", pos: "idiom", th: "พยายามอย่างเต็มที่เพื่อช่วยเหลือหรือเอาใจผู้อื่น" },
+    { id: 844, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Blow Something Out of Proportion", pos: "idiom", th: "ทำให้เรื่องเล็กกลายเป็นเรื่องใหญ่เกินจริง" },
+    { id: 845, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Break the News", pos: "idiom", th: "แจ้งข่าว โดยเฉพาะข่าวที่ไม่ดีหรือทำใจยาก" },
+    { id: 846, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Bring Something to Light", pos: "idiom", th: "เปิดเผยสิ่งที่เคยถูกปกปิด" },
+    { id: 847, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "By Word of Mouth", pos: "phrase", th: "ด้วยการบอกต่อกันแบบปากต่อปาก" },
+    { id: 848, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Come to Light", pos: "idiom", th: "ถูกเปิดเผยหรือปรากฏให้ทราบ" },
+    { id: 849, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Cry over Spilt Milk", pos: "idiom", th: "เสียใจกับสิ่งที่ผ่านไปแล้วและแก้ไขไม่ได้" },
+    { id: 850, cat: "801", catName: "ชุดที่ 18/30 (801–850)", en: "Do the Dirty Work", pos: "idiom", th: "ทำงานที่ไม่น่าพึงพอใจหรือเป็นงานที่ผู้อื่นไม่อยากทำ" },
+    { id: 851, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Down to the Last Detail", pos: "phrase", th: "ละเอียดถี่ถ้วนในทุกรายละเอียด" },
+    { id: 852, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Draw a Blank", pos: "idiom", th: "นึกไม่ออก / จำไม่ได้" },
+    { id: 853, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Drive a Hard Bargain", pos: "idiom", th: "ต่อรองอย่างเข้มงวดเพื่อให้ได้ประโยชน์สูงสุด" },
+    { id: 854, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Drop a Bombshell", pos: "idiom", th: "เปิดเผยข่าวที่สร้างความตกตะลึง" },
+    { id: 855, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Eat Your Heart Out", pos: "idiom", th: "อิจฉาจนแทบทนไม่ได้" },
+    { id: 856, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Face the Music", pos: "idiom", th: "ยอมรับผลที่ตามมาจากการกระทำของตน" },
+    { id: 857, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Fall Flat", pos: "idiom", th: "ล้มเหลว / ไม่ได้รับการตอบรับ" },
+    { id: 858, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Fall on Hard Times", pos: "idiom", th: "ประสบช่วงเวลาที่ยากลำบากทางการเงินหรือชีวิต" },
+    { id: 859, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Far and Away", pos: "phrase", th: "อย่างมาก / เหนือกว่าสิ่งอื่นอย่างชัดเจน" },
+    { id: 860, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Feel the Pinch", pos: "idiom", th: "ประสบปัญหาทางการเงิน" },
+    { id: 861, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Find Common Ground", pos: "idiom", th: "หาจุดร่วมที่ทั้งสองฝ่ายเห็นพ้องกัน" },
+    { id: 862, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Get a Move On", pos: "idiom", th: "รีบเร่ง / เริ่มลงมือทำ" },
+    { id: 863, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Get Your Own Back", pos: "idiom", th: "แก้แค้นหรือเอาคืน" },
+    { id: 864, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Give Someone the Cold Shoulder", pos: "idiom", th: "เมินเฉยหรือไม่สนใจใครบางคน" },
+    { id: 865, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Go Down a Storm", pos: "idiom", th: "ได้รับความนิยมอย่างมาก (โดยเฉพาะในภาษาอังกฤษแบบบริติช)" },
+    { id: 866, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Go Hand in Hand", pos: "idiom", th: "เกี่ยวข้องหรือเกิดขึ้นควบคู่กัน" },
+    { id: 867, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Go Through the Roof", pos: "idiom", th: "เพิ่มขึ้นอย่างรวดเร็วมาก / โกรธจัด" },
+    { id: 868, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Have a Lot on Your Plate", pos: "idiom", th: "มีงานหรือภาระรับผิดชอบมากมาย" },
+    { id: 869, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Have Your Heart in the Right Place", pos: "idiom", th: "มีเจตนาดี แม้วิธีการอาจไม่ถูกต้อง" },
+    { id: 870, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Hit the Jackpot", pos: "idiom", th: "โชคดีอย่างมาก / ได้รับสิ่งที่ต้องการอย่างยิ่ง" },
+    { id: 871, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Hold Your Tongue", pos: "idiom", th: "หุบปาก / อดกลั้นไม่พูด" },
+    { id: 872, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "In a Tight Corner", pos: "idiom", th: "อยู่ในสถานการณ์คับขัน" },
+    { id: 873, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "In Deep Trouble", pos: "phrase", th: "ตกอยู่ในปัญหาร้ายแรง" },
+    { id: 874, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "In the Blink of an Eye", pos: "idiom", th: "ในชั่วพริบตา" },
+    { id: 875, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Keep Your Nose Clean", pos: "idiom", th: "ประพฤติตัวดีและไม่เข้าไปยุ่งเกี่ยวกับปัญหา" },
+    { id: 876, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Leave No Stone Unturned", pos: "idiom", th: "พยายามทุกวิถีทางโดยไม่ละเลยสิ่งใด" },
+    { id: 877, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Make a Mountain out of a Molehill", pos: "idiom", th: "ทำเรื่องเล็กให้กลายเป็นเรื่องใหญ่" },
+    { id: 878, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Make Up for Lost Time", pos: "idiom", th: "เร่งทำสิ่งต่าง ๆ เพื่อชดเชยเวลาที่เสียไป" },
+    { id: 879, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "On the Tip of Your Tongue", pos: "idiom", th: "นึกคำหรือชื่อออกเกือบได้แล้ว" },
+    { id: 880, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Out of the Question", pos: "idiom", th: "เป็นไปไม่ได้ / ไม่อยู่ในขอบเขตที่ยอมรับได้" },
+    { id: 881, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Play with Fire", pos: "idiom", th: "ทำสิ่งที่เสี่ยงต่ออันตรายหรือปัญหา" },
+    { id: 882, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Pull the Plug", pos: "idiom", th: "ยุติหรือหยุดโครงการหรือกิจกรรม" },
+    { id: 883, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Put Two and Two Together", pos: "idiom", th: "เชื่อมโยงข้อมูลจนเข้าใจความจริง" },
+    { id: 884, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Save for a Rainy Day", pos: "idiom", th: "เก็บเงินไว้ใช้ยามจำเป็น" },
+    { id: 885, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "See Which Way the Wind Blows", pos: "idiom", th: "รอดูสถานการณ์ก่อนตัดสินใจ" },
+    { id: 886, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Set the Record Straight", pos: "idiom", th: "ชี้แจงข้อเท็จจริงให้ถูกต้อง" },
+    { id: 887, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Take a Leaf out of Someone's Book", pos: "idiom", th: "เอาแบบอย่างหรือเรียนรู้จากผู้อื่น" },
+    { id: 888, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Take Something for Granted", pos: "idiom", th: "มองข้ามคุณค่าของสิ่งที่มี / คิดว่าเป็นเรื่องที่ต้องมีอยู่แล้ว" },
+    { id: 889, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "The Best of Both Worlds", pos: "idiom", th: "ได้รับข้อดีจากสองทางเลือกพร้อมกัน" },
+    { id: 890, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "The Writing Is on the Wall", pos: "idiom", th: "มีสัญญาณชัดเจนว่ากำลังจะเกิดเรื่องไม่ดี" },
+    { id: 891, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Through Thick and Thin", pos: "idiom", th: "ไม่ว่าจะสุขหรือทุกข์ / ทุกสถานการณ์" },
+    { id: 892, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Throw Caution to the Wind", pos: "idiom", th: "ไม่สนใจความเสี่ยงและตัดสินใจลงมือ" },
+    { id: 893, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Turn Over a New Leaf", pos: "idiom", th: "เริ่มต้นใหม่และปรับปรุงพฤติกรรม" },
+    { id: 894, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Under Your Nose", pos: "idiom", th: "อยู่ตรงหน้าแต่กลับมองไม่เห็นหรือไม่สังเกต" },
+    { id: 895, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Up in the Air", pos: "idiom", th: "ยังไม่แน่นอน / ยังไม่ได้ข้อสรุป" },
+    { id: 896, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Walk on Eggshells", pos: "idiom", th: "ระมัดระวังคำพูดหรือการกระทำอย่างมาก" },
+    { id: 897, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Wash Your Hands of Something", pos: "idiom", th: "ปฏิเสธความรับผิดชอบหรือไม่ขอยุ่งเกี่ยวอีกต่อไป" },
+    { id: 898, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Weather the Storm", pos: "idiom", th: "ผ่านพ้นช่วงเวลาที่ยากลำบาก" },
+    { id: 899, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Wrap Your Head Around Something", pos: "idiom", th: "พยายามทำความเข้าใจเรื่องที่ซับซ้อน" },
+    { id: 900, cat: "851", catName: "ชุดที่ 19/30 (851–900)", en: "Your Heart Goes Out to Someone", pos: "idiom", th: "รู้สึกเห็นอกเห็นใจหรือสงสารใครบางคน" },
+    { id: 901, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Baker's Dozen", pos: "noun phrase", th: "จำนวน 13 ชิ้น (มากกว่าหนึ่งโหล 1 ชิ้น)" },
+    { id: 902, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Big Ask", pos: "noun phrase", th: "คำขอที่ยากหรือเรียกร้องมากเกินไป" },
+    { id: 903, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Blessing in Disguise", pos: "idiom", th: "เรื่องร้ายที่กลับกลายเป็นดี" },
+    { id: 904, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Clean Bill of Health", pos: "idiom", th: "การได้รับการยืนยันว่ามีสุขภาพแข็งแรงหรือไม่มีปัญหา" },
+    { id: 905, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Different Ball Game", pos: "idiom", th: "สถานการณ์ที่แตกต่างออกไปอย่างสิ้นเชิง" },
+    { id: 906, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Dime a Dozen", pos: "idiom", th: "มีอยู่ทั่วไปและหาได้ง่ายจนไม่มีความพิเศษ" },
+    { id: 907, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Dog's Life", pos: "idiom", th: "ชีวิตที่ยากลำบากและเต็มไปด้วยความทุกข์" },
+    { id: 908, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Face Like a Wet Weekend", pos: "idiom", th: "สีหน้าบูดบึ้งหรือดูไม่มีความสุข" },
+    { id: 909, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Fool and His Money Are Soon Parted", pos: "proverb", th: "คนโง่มักสูญเสียเงินได้ง่าย" },
+    { id: 910, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Good Turn", pos: "noun phrase", th: "การช่วยเหลือหรือทำความดีให้ผู้อื่น" },
+    { id: 911, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Grain of Salt", pos: "idiom", th: "ความสงสัยหรือการไม่เชื่อทั้งหมด" },
+    { id: 912, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A House Divided", pos: "idiom", th: "กลุ่มหรือครอบครัวที่แตกแยกกันภายใน" },
+    { id: 913, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Labour of Love", pos: "idiom", th: "งานที่ทำด้วยความรักและเต็มใจ" },
+    { id: 914, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Lose-Lose Situation", pos: "noun phrase", th: "สถานการณ์ที่ไม่ว่าทางเลือกใดก็เสียประโยชน์" },
+    { id: 915, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Man of Few Words", pos: "noun phrase", th: "คนพูดน้อย" },
+    { id: 916, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Moot Point", pos: "noun phrase", th: "ประเด็นที่ยังถกเถียงกันได้ หรือไม่สำคัญต่อการตัดสินใจแล้ว" },
+    { id: 917, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Penny for Your Thoughts", pos: "idiom", th: "กำลังคิดอะไรอยู่หรือเปล่า" },
+    { id: 918, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Shot Across the Bow", pos: "idiom", th: "คำเตือนหรือการส่งสัญญาณเตือนล่วงหน้า" },
+    { id: 919, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Sight to Behold", pos: "phrase", th: "สิ่งที่น่าตื่นตาตื่นใจเมื่อได้เห็น" },
+    { id: 920, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Snowball Effect", pos: "noun phrase", th: "ผลกระทบที่ขยายตัวมากขึ้นเรื่อย ๆ" },
+    { id: 921, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Stitch in Time Saves Nine", pos: "proverb", th: "รีบแก้ปัญหาแต่เนิ่น ๆ จะช่วยป้องกันปัญหาใหญ่" },
+    { id: 922, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Stone's Throw Away", pos: "idiom", th: "อยู่ใกล้มาก" },
+    { id: 923, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Taste of Things to Come", pos: "phrase", th: "ตัวอย่างหรือสัญญาณบอกสิ่งที่จะเกิดขึ้นในอนาคต" },
+    { id: 924, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Turn of Events", pos: "noun phrase", th: "การเปลี่ยนแปลงของเหตุการณ์" },
+    { id: 925, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Whale of a Time", pos: "idiom", th: "สนุกสนานอย่างมาก" },
+    { id: 926, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "A Whole New Ball Game", pos: "idiom", th: "สถานการณ์ใหม่ที่แตกต่างจากเดิมโดยสิ้นเชิง" },
+    { id: 927, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "All Bets Are Off", pos: "idiom", th: "สิ่งที่เคยคาดการณ์หรือข้อตกลงไว้ใช้ไม่ได้อีกต่อไป" },
+    { id: 928, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "All Hands on Deck", pos: "idiom", th: "ทุกคนต้องร่วมมือกันอย่างเต็มที่" },
+    { id: 929, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "All in the Same Breath", pos: "phrase", th: "กล่าวถึงหลายสิ่งในคราวเดียวกัน" },
+    { id: 930, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "All Over the Map", pos: "idiom", th: "กระจัดกระจายหรือไม่เป็นระเบียบ / เปลี่ยนแปลงไปมา" },
+    { id: 931, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "An Act of God", pos: "noun phrase", th: "ภัยธรรมชาติหรือเหตุการณ์ที่มนุษย์ควบคุมไม่ได้" },
+    { id: 932, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "An Open-and-Shut Case", pos: "idiom", th: "คดีหรือเรื่องที่มีหลักฐานชัดเจนจนตัดสินได้ง่าย" },
+    { id: 933, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "As the Days Go By", pos: "phrase", th: "เมื่อวันเวลาผ่านไป" },
+    { id: 934, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "At a Glance", pos: "phrase", th: "เพียงแค่เหลือบมอง / อย่างรวดเร็ว" },
+    { id: 935, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "At the Back of Your Mind", pos: "phrase", th: "อยู่ในความคิดลึก ๆ แม้ไม่ได้คิดถึงตลอดเวลา" },
+    { id: 936, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Back to the Salt Mines", pos: "idiom", th: "กลับไปทำงานหนักอีกครั้ง" },
+    { id: 937, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Be All Smiles", pos: "phrase", th: "มีความสุขและยิ้มแย้มตลอดเวลา" },
+    { id: 938, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Be Down in the Mouth", pos: "idiom", th: "รู้สึกเศร้าหรือผิดหวัง" },
+    { id: 939, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Be in Two Minds", pos: "idiom", th: "ลังเลระหว่างสองทางเลือก" },
+    { id: 940, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Be on the Mend", pos: "idiom", th: "กำลังฟื้นตัวหรือดีขึ้น" },
+    { id: 941, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Be Taken Aback", pos: "idiom", th: "รู้สึกประหลาดใจหรือไม่ทันตั้งตัว" },
+    { id: 942, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Beat a Retreat", pos: "idiom", th: "ล่าถอยหรือถอนตัว" },
+    { id: 943, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Behind the Times", pos: "idiom", th: "ล้าสมัย / ไม่ทันยุค" },
+    { id: 944, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Bite Your Head Off", pos: "idiom", th: "ตอบกลับอย่างฉุนเฉียวหรือก้าวร้าว" },
+    { id: 945, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Blow Your Chance", pos: "idiom", th: "ทำลายโอกาสของตนเอง" },
+    { id: 946, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Break the Bank", pos: "idiom", th: "ใช้เงินจำนวนมากจนเกินกำลัง" },
+    { id: 947, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Bring Someone Around", pos: "phrasal verb", th: "ทำให้ใครบางคนเปลี่ยนใจหรือกลับมารู้สึกตัว" },
+    { id: 948, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Call It a Night", pos: "idiom", th: "เลิกกิจกรรมในคืนนี้และเข้านอน" },
+    { id: 949, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Come to Nothing", pos: "idiom", th: "ไม่ประสบผลสำเร็จ / สูญเปล่า" },
+    { id: 950, cat: "901", catName: "ชุดที่ 20/30 (901–950)", en: "Get the Wrong End of the Stick", pos: "idiom", th: "เข้าใจผิดหรือเข้าใจสถานการณ์คลาดเคลื่อน" }
+  ];
+
+  document.getElementById("totalSubtitle").textContent = `รวมทั้งหมด ${allCards.length} คำ (ปัดขวา = รู้ / ปัดซ้าย = ทวน)`;
+
+  let deck = [];
+  let currentIndex = 0;
+  let knownList = [];
+  let unknownList = [];
+  let isReviewMode = false;
+  let isAnimating = false;
+
+  const flashcard = document.getElementById("flashcard");
+  const swipeWrapper = document.getElementById("swipeWrapper");
+  const stampKnown = document.getElementById("stampKnown");
+  const stampUnknown = document.getElementById("stampUnknown");
+  const posPill = document.getElementById("posPill");
+  const idiomText = document.getElementById("idiomText");
+  const meaningLabel = document.getElementById("meaningLabel");
+  const meaningText = document.getElementById("meaningText");
+  const cardCatFront = document.getElementById("cardCatFront");
+  const cardCatBack = document.getElementById("cardCatBack");
+  const cardNumFront = document.getElementById("cardNumFront");
+  const cardNumBack = document.getElementById("cardNumBack");
+  const counterText = document.getElementById("counterText");
+  const progressFill = document.getElementById("progressFill");
+  const modeBadge = document.getElementById("modeBadge");
+  const studyArea = document.getElementById("studyArea");
+  const summaryArea = document.getElementById("summaryArea");
+
+  function initDeck(cards, review = false) {
+    deck = [...cards];
+    currentIndex = 0;
+    knownList = [];
+    unknownList = [];
+    isReviewMode = review;
+    isAnimating = false;
+
+    studyArea.style.display = "block";
+    summaryArea.style.display = "none";
+    modeBadge.innerHTML = isReviewMode ? '<span class="badge-review">โหมดทวนคำที่ปัดซ้าย</span>' : '';
+
+    renderCard(true);
+  }
+
+  function changeCategory() {
+    const selected = document.getElementById("categorySelect").value;
+    const filtered = selected === "all"
+      ? allCards
+      : allCards.filter(item => item.cat === selected);
+    initDeck(filtered, false);
+  }
+
+  function shuffleDeck() {
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    currentIndex = 0;
+    knownList = [];
+    unknownList = [];
+    studyArea.style.display = "block";
+    summaryArea.style.display = "none";
+    renderCard(true);
+  }
+
+  function resetCardPosition() {
+    swipeWrapper.classList.add("dragging");
+    swipeWrapper.style.transform = "translateX(0px) rotate(0deg)";
+    swipeWrapper.style.opacity = "1";
+    stampKnown.style.opacity = "0";
+    stampUnknown.style.opacity = "0";
+    void swipeWrapper.offsetWidth;
+    swipeWrapper.classList.remove("dragging");
+  }
+
+  function renderCard(instant = false) {
+    flashcard.classList.remove("is-flipped");
+    resetCardPosition();
+    const item = deck[currentIndex];
+
+    const updateContent = () => {
+      posPill.textContent = item.pos;
+      idiomText.textContent = item.en;
+      meaningLabel.textContent = `ความหมาย (${item.pos})`;
+      meaningText.textContent = item.th;
+      cardCatFront.textContent = item.catName;
+      cardCatBack.textContent = item.catName;
+      cardNumFront.textContent = `#${item.id}`;
+      cardNumBack.textContent = `#${item.id}`;
+    };
+
+    if (instant) {
+      updateContent();
+    } else {
+      setTimeout(updateContent, 60);
+    }
+
+    counterText.textContent = `การ์ดที่ ${currentIndex + 1} / ${deck.length}`;
+    const percent = (currentIndex / deck.length) * 100;
+    progressFill.style.width = `${percent}%`;
+  }
+
+  function flipCard() {
+    if (isAnimating) return;
+    flashcard.classList.toggle("is-flipped");
+  }
+
+  function triggerSwipe(direction) {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const isRight = direction === "right";
+    const flyX = isRight ? window.innerWidth * 1.1 : -window.innerWidth * 1.1;
+    const rotateDeg = isRight ? 18 : -18;
+
+    stampKnown.style.opacity = isRight ? "1" : "0";
+    stampUnknown.style.opacity = isRight ? "0" : "1";
+
+    swipeWrapper.classList.remove("dragging");
+    swipeWrapper.style.transform = `translateX(${flyX}px) rotate(${rotateDeg}deg)`;
+    swipeWrapper.style.opacity = "0";
+
+    setTimeout(() => {
+      const currentCard = deck[currentIndex];
+      if (isRight) {
+        knownList.push(currentCard);
+      } else {
+        unknownList.push(currentCard);
+      }
+
+      currentIndex++;
+      isAnimating = false;
+      if (currentIndex < deck.length) {
+        renderCard(true);
+      } else {
+        showSummary();
+      }
+    }, 260);
+  }
+
+  // Touch & Mouse Swipe Gesture Handling
+  let startX = 0;
+  let startY = 0;
+  let currentX = 0;
+  let isDragging = false;
+  let hasMoved = false;
+
+  const scene = document.getElementById("cardScene");
+
+  function onPointerDown(e) {
+    if (isAnimating) return;
+    const point = e.touches ? e.touches[0] : e;
+    startX = point.clientX;
+    startY = point.clientY;
+    currentX = 0;
+    isDragging = true;
+    hasMoved = false;
+    swipeWrapper.classList.add("dragging");
+  }
+
+  function onPointerMove(e) {
+    if (!isDragging || isAnimating) return;
+    const point = e.touches ? e.touches[0] : e;
+    const dx = point.clientX - startX;
+    const dy = point.clientY - startY;
+
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+      hasMoved = true;
+    }
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (e.cancelable) e.preventDefault();
+      currentX = dx;
+      const rotate = dx * 0.05;
+      swipeWrapper.style.transform = `translateX(${dx}px) rotate(${rotate}deg)`;
+
+      const threshold = 95;
+      if (dx > 15) {
+        stampKnown.style.opacity = Math.min(dx / threshold, 1).toFixed(2);
+        stampUnknown.style.opacity = "0";
+      } else if (dx < -15) {
+        stampUnknown.style.opacity = Math.min(Math.abs(dx) / threshold, 1).toFixed(2);
+        stampKnown.style.opacity = "0";
+      } else {
+        stampKnown.style.opacity = "0";
+        stampUnknown.style.opacity = "0";
+      }
+    }
+  }
+
+  function onPointerUp() {
+    if (!isDragging) return;
+    isDragging = false;
+    swipeWrapper.classList.remove("dragging");
+
+    if (!hasMoved) {
+      flipCard();
+      return;
+    }
+
+    const swipeThreshold = 90;
+    if (currentX > swipeThreshold) {
+      triggerSwipe("right");
+    } else if (currentX < -swipeThreshold) {
+      triggerSwipe("left");
+    } else {
+      resetCardPosition();
+    }
+  }
+
+  scene.addEventListener("touchstart", onPointerDown, { passive: true });
+  scene.addEventListener("touchmove", onPointerMove, { passive: false });
+  scene.addEventListener("touchend", onPointerUp);
+
+  scene.addEventListener("mousedown", onPointerDown);
+  window.addEventListener("mousemove", onPointerMove);
+  window.addEventListener("mouseup", onPointerUp);
+
+  // Keyboard shortcuts (Left / Right / Space)
+  window.addEventListener("keydown", (e) => {
+    if (studyArea.style.display === "none") return;
+    if (e.key === "ArrowRight") triggerSwipe("right");
+    else if (e.key === "ArrowLeft") triggerSwipe("left");
+    else if (e.key === " ") { e.preventDefault(); flipCard(); }
+  });
+
+  function showSummary() {
+    progressFill.style.width = "100%";
+    studyArea.style.display = "none";
+    summaryArea.style.display = "block";
+
+    document.getElementById("knownCount").textContent = knownList.length;
+    document.getElementById("unknownCount").textContent = unknownList.length;
+
+    const reviewBtn = document.getElementById("reviewBtn");
+    if (unknownList.length > 0) {
+      reviewBtn.style.display = "flex";
+      reviewBtn.textContent = `🔁 ทวนเฉพาะคำที่ปัดซ้าย (${unknownList.length} คำ)`;
+      document.getElementById("summaryTitle").textContent = "จบรอบนี้แล้ว!";
+      document.getElementById("summaryDesc").textContent = "มาทวนคำศัพท์ที่ปัดซ้ายเก็บไว้กันต่อได้เลย";
+    } else {
+      reviewBtn.style.display = "none";
+      document.getElementById("summaryTitle").textContent = "ยอดเยี่ยม! จำได้ครบทุกคำ 🎉";
+      document.getElementById("summaryDesc").textContent = "คุณปัดขวาจำได้ครบ 100% แล้ว";
+    }
+  }
+
+  function startReview() {
+    if (unknownList.length > 0) {
+      initDeck(unknownList, true);
+    }
+  }
+
+  changeCategory();
+</script>
+</body>
+</html>
